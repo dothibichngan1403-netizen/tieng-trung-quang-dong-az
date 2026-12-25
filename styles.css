@@ -194,6 +194,18 @@ code {
   font-weight: 700;
 }
 
+.guide-link-btn {
+  text-decoration: none;
+  background: var(--hk-soft);
+  color: var(--hk);
+  border-color: var(--hk-border);
+  white-space: nowrap;
+}
+
+.guide-link-btn:hover {
+  border-color: var(--hk);
+}
+
 /* ---------- Sticky Compare Bar ---------- */
 .sticky-controls {
   position: sticky;
@@ -1647,6 +1659,32 @@ body.theme-dark .pm-cn .pm-han { color: #FFB29F; }
   .brand-icon { width: 42px; height: 42px; }
   .brand-title { font-size: 1.08rem; }
   .brand-sub { font-size: 0.72rem; }
+
+  .header-actions {
+    width: 100%;
+    gap: 5px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .header-actions .chip-btn {
+    min-height: 38px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .font-controls .icon-btn {
+    min-width: 32px;
+    height: 38px;
+    font-size: 0.76rem;
+    padding: 0 4px;
+  }
+
+  .header-actions > .icon-btn {
+    min-width: 36px;
+    height: 38px;
+  }
 
   .sticky-controls {
     padding: 8px;

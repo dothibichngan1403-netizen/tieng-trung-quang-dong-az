@@ -1,10 +1,11 @@
 /* Service Worker — Offline-First PWA: Tiếng Trung Quảng Đông A-Z */
-const CACHE_NAME = "cantonese-az-v1";
+const CACHE_NAME = "cantonese-az-v2";
 const AUDIO_CACHE_NAME = "cantonese-az-audio-v1";
 
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./huong-dan-hoc.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",

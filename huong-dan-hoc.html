@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cẩm Nang Hướng Dẫn Học — Tiếng Trung Quảng Đông A–Z • Đối Chiếu Phổ Thông</title>
+  <meta name="description" content="Hướng dẫn học tiếng Trung Quảng Đông đối chiếu Phổ thông chi tiết cho người mới (38–58 tuổi): cách cài App PWA, tải Offline 290 file MP3, lộ trình thực chiến 30 ngày và 15 câu vàng cấp cứu." />
+  <meta name="theme-color" content="#0F5C52" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B4A42' stroke='%23E2B45A' stroke-width='4'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23F8E0A0' font-size='34' font-weight='bold' font-family='sans-serif'%3E%E7%B2%B5%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EEE5;
+      --border: #E6DFD3;
+      --text: #1E242B;
+      --muted: #55606C;
+
+      --hk: #0F5C52;
+      --hk-dark: #0A433B;
+      --hk-soft: #E7F3F0;
+      --hk-border: #B6DBD4;
+
+      --cn: #B8432E;
+      --cn-dark: #8E301F;
+      --cn-soft: #FCEEEB;
+      --cn-border: #E9C1B8;
+
+      --gold: #9A5B13;
+      --gold-bright: #D6A13E;
+      --gold-soft: #FDF5E4;
+
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 18px rgba(30, 36, 43, 0.06);
+      --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-han: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    body.theme-dark {
+      --bg: #111817;
+      --surface: #1A2422;
+      --surface-alt: #22302D;
+      --border: #2F423E;
+      --text: #F0F4F3;
+      --muted: #B0C0BC;
+
+      --hk: #4CC5B4;
+      --hk-dark: #8DE7D9;
+      --hk-soft: #17332E;
+      --hk-border: #2A5B53;
+
+      --cn: #F08A73;
+      --cn-dark: #FFB29F;
+      --cn-soft: #35211D;
+      --cn-border: #5E342B;
+
+      --gold: #F0BE59;
+      --gold-soft: #2E2718;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: calc(19px * var(--font-scale));
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    button, a { font-family: inherit; }
+
+    code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      word-break: break-word;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px 56px;
+    }
+
+    /* Sticky Toolbar */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .sticky-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--hk);
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0B4A42, #147568);
+      border: 2px solid #E2B45A;
+      color: #F8E0A0;
+      font-family: var(--font-han);
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0B4A42, #147568);
+      border-color: #0B4A42;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { opacity: 0.94; background: linear-gradient(135deg, #0B4A42, #147568); }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-bright);
+      color: var(--gold);
+    }
+
+    .font-group {
+      display: inline-flex;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .font-group .btn {
+      border: 0;
+      border-right: 1px solid var(--border);
+      border-radius: 0;
+      min-width: 42px;
+      padding: 8px 10px;
+    }
+    .font-group .btn:last-child { border-right: 0; }
+
+    /* Jump Navigation */
+    .jump-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 2px;
+    }
+
+    .jump-pill {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .jump-pill:hover {
+      border-color: var(--hk);
+      color: var(--hk);
+      background: var(--hk-soft);
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #0B4A42 0%, #136B5F 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 2px solid rgba(226, 180, 90, 0.55);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(248, 224, 160, 0.18);
+      border: 1px solid rgba(248, 224, 160, 0.5);
+      color: #FDE7A6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.38rem, 3.6vw, 1.95rem);
+      line-height: 1.28;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 780px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #FDE7A6;
+    }
+
+    .hero-stat span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Sections */
+    .guide-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 132px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--hk);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    body.theme-dark .sec-num { color: #0C1715; }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--hk);
+      line-height: 1.3;
+    }
+
+    .lead {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .info-card ul, .info-card ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .card-hk { background: var(--hk-soft); border-color: var(--hk-border); }
+    .card-hk h3 { color: var(--hk-dark); }
+    .card-cn { background: var(--cn-soft); border-color: var(--cn-border); }
+    .card-cn h3 { color: var(--cn-dark); }
+    .card-gold { background: var(--gold-soft); border-color: var(--gold-bright); }
+    .card-gold h3 { color: var(--gold); }
+
+    .callout {
+      margin-top: 14px;
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold-bright);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+    }
+
+    .callout strong { color: var(--gold); }
+
+    /* Mode Speed Pills */
+    .speed-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .speed-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
+    /* Tab Map Cards */
+    .tab-map-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--hk);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
+    }
+    .tab-map-card:last-child { margin-bottom: 0; }
+    .tab-map-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--hk-dark);
+    }
+    .tab-map-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    /* 30-day Checklist */
+    .cl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      background: var(--hk-soft);
+      border: 1px solid var(--hk-border);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .cl-progress-text {
+      font-weight: 800;
+      color: var(--hk-dark);
+      font-size: 0.95rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--hk-border);
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--hk), var(--gold-bright));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .week-box {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 13px;
+      background: var(--surface-alt);
+    }
+    .week-box:last-child { margin-bottom: 0; }
+
+    .week-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--hk);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item:hover { border-color: var(--hk); }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      accent-color: var(--hk);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      background: var(--hk-soft);
+      border-color: var(--hk-border);
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .check-item span {
+      font-size: 0.9rem;
+      line-height: 1.48;
+    }
+
+    /* 15-min Step Boxes */
+    .step-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--hk);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .step-box.gold-top { border-top-color: var(--gold-bright); }
+    .step-box.cn-top { border-top-color: var(--cn); }
+    .step-time {
+      display: inline-block;
+      background: var(--hk-soft);
+      color: var(--hk-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .step-box h3 { margin: 0 0 6px; font-size: 0.96rem; }
+    .step-box p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* Responsive Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--hk);
+      color: #FFFFFF;
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+    }
+    body.theme-dark thead th { color: #0B1513; }
+
+    tbody tr:nth-child(even) { background: var(--surface-alt); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .han-hk {
+      font-family: var(--font-han);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--hk-dark);
+      display: block;
+    }
+    .han-cn {
+      font-family: var(--font-han);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--cn-dark);
+      display: block;
+    }
+    .rom {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Rules List */
+    .rule-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .rule-item:last-child { margin-bottom: 0; }
+    .rule-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rule-item p { margin: 0; font-size: 0.9rem; }
+
+    /* FAQ Details */
+    details.faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    details.faq-item:last-child { margin-bottom: 0; }
+    details.faq-item[open] {
+      border-color: var(--hk);
+      background: var(--hk-soft);
+    }
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--text);
+      list-style-position: outside;
+      padding-left: 4px;
+    }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Footer */
+    .footer-box {
+      margin-top: 24px;
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      html { font-size: calc(17px * var(--font-scale)); }
+      .wrap { padding: 0 10px 40px; }
+      .sticky-inner { padding: 8px 10px; }
+      .jump-nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .hero { padding: 20px 16px; border-radius: 16px; }
+      .guide-section { padding: 16px 14px; border-radius: 14px; scroll-margin-top: 158px; }
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .bar-actions { width: 100%; justify-content: space-between; }
+      .btn { padding: 7px 11px; font-size: 0.78rem; }
+      .font-group .btn { min-width: 38px; padding: 7px 8px; }
+      .sec-head h2 { font-size: 1.08rem; }
+    }
+
+    /* Print / Save PDF */
+    @media print {
+      .sticky-bar, .no-print, .btn, .footer-actions { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; font-size: 12pt !important; }
+      .wrap { max-width: 100% !important; padding: 0 !important; }
+      .hero { background: #FFFFFF !important; color: #000000 !important; border: 2px solid #0F5C52 !important; box-shadow: none !important; }
+      .hero h1, .hero p, .hero-stat strong, .hero-stat span, .hero-kicker { color: #000000 !important; }
+      .guide-section { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; margin-top: 14px !important; border: 1px solid #CCCCCC !important; }
+      .table-wrap { overflow: visible !important; }
+      table { min-width: 0 !important; font-size: 9.5pt !important; }
+      thead th { background: #E7F3F0 !important; color: #000000 !important; }
+      details.faq-item { border: 1px solid #CCCCCC !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Toolbar -->
+  <header class="sticky-bar no-print">
+    <div class="sticky-inner">
+      <div class="bar-top">
+        <div class="mini-brand">
+          <span class="brand-badge" aria-hidden="true">粵</span>
+          <span>Cẩm Nang Học Tập • Quảng Đông A–Z</span>
+        </div>
+        <div class="bar-actions">
+          <a id="btnOpenAppTop" class="btn btn-primary" href="./index.html">🚀 Mở App Học Ngay</a>
+          <div class="font-group" role="group" aria-label="Điều chỉnh cỡ chữ">
+            <button id="btnFontDec" class="btn" type="button" title="Giảm cỡ chữ">A-</button>
+            <button id="btnFontReset" class="btn" type="button" title="Cỡ chữ mặc định">A</button>
+            <button id="btnFontInc" class="btn" type="button" title="Tăng cỡ chữ">A+</button>
+          </div>
+          <button id="btnTheme" class="btn" type="button" title="Đổi nền Sáng / Tối">🌙</button>
+          <button id="btnPrint" class="btn btn-gold" type="button" title="In hoặc lưu thành PDF">🖨️ In / Lưu PDF</button>
+        </div>
+      </div>
+      <nav class="jump-nav" aria-label="Mục lục nhanh">
+        <a class="jump-pill" href="#sec-1">1. Hiểu nhanh &amp; Công tắc</a>
+        <a class="jump-pill" href="#sec-2">2. Cài App &amp; Offline</a>
+        <a class="jump-pill" href="#sec-3">3. Bản đồ 5 Tab</a>
+        <a class="jump-pill" href="#sec-4">4. Lộ trình 30 ngày</a>
+        <a class="jump-pill" href="#sec-5">5. Công thức 15 phút</a>
+        <a class="jump-pill" href="#sec-6">6. 15 câu cấp cứu</a>
+        <a class="jump-pill" href="#sec-7">7. Hỏi đáp (FAQ)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-kicker">📖 Tài liệu độc lập • Dùng được cả khi không có Internet</span>
+      <h1>Hướng Dẫn Học Tiếng Trung Quảng Đông A&nbsp;→&nbsp;Z Đối Chiếu Phổ Thông</h1>
+      <p>Thiết kế riêng cho người mới bắt đầu (38–58 tuổi) cần giao tiếp thực chiến với đối tác <strong>Hồng Kông, Quảng Châu, Thâm Quyến</strong> và chuyển nhanh sang <strong>Tiếng Phổ thông</strong> khi gặp khách các tỉnh khác.</p>
+      <div class="hero-highlights">
+        <div class="hero-stat"><strong>92 Câu</strong><span>9 học phần thực chiến</span></div>
+        <div class="hero-stat"><strong>290 MP3</strong><span>Giọng bản xứ Offline</span></div>
+        <div class="hero-stat"><strong>15 Phút</strong><span>Mỗi ngày là tiến bộ</span></div>
+        <div class="hero-stat"><strong>30 Ngày</strong><span>Lộ trình có ô tick</span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <h2>Hiểu Đúng Trong 1 Phút &amp; Cách Dùng Công Tắc Đối Chiếu</h2>
+      </div>
+      <p class="lead"><strong>Tin vui lớn cho người Việt:</strong> Tiếng Quảng Đông giữ nguyên các âm cuối khép miệng <code>-p</code>, <code>-t</code>, <code>-k</code> và âm mũi <code>-m</code>, <code>-n</code>, <code>-ng</code> (rất giống tiếng Việt như <em>bóp, một, bác, tâm</em>). Vì vậy khi bắt đúng nhịp thanh điệu, người Việt nói tiếng Quảng Đông rất tự nhiên và dễ nghe!</p>
+
+      <div class="grid-3">
+        <div class="info-card card-hk">
+          <h3>粵 Chế độ: Quảng Đông</h3>
+          <p>Dùng khi chuẩn bị đi công tác hoặc họp với đối tác <strong>Hồng Kông, Quảng Châu, Thâm Quyến</strong>. Ứng dụng hiển thị chữ Phồn thể, Việt bính (Jyutping) và mẹo đọc gần âm tiếng Việt.</p>
+        </div>
+        <div class="info-card card-gold">
+          <h3>⇄ Chế độ: Song Song (Khuyên dùng)</h3>
+          <p>Hiển thị cùng lúc cả 2 cột <strong>Quảng Đông (Xanh Ngọc)</strong> và <strong>Phổ Thông (Cam Đất)</strong>. Học 1 câu biết luôn 2 miền, kèm nút <strong>Nghe cả hai</strong> để tai tự quen sự khác biệt.</p>
+        </div>
+        <div class="info-card card-cn">
+          <h3>普 Chế độ: Phổ Thông</h3>
+          <p>Gạt công tắc này ngay khi làm việc với khách <strong>Thượng Hải, Bắc Kinh, Chiết Giang...</strong> để tập trung hoàn toàn vào chữ Giản thể và phiên âm Pinyin.</p>
+        </div>
+      </div>
+
+      <div class="speed-row">
+        <div class="speed-chip"><strong>🐢 Tốc độ 0.7x:</strong> Dùng cho ngày đầu bắt thanh điệu và nghe âm cuối.</div>
+        <div class="speed-chip"><strong>🚶 Tốc độ 0.9x (Mặc định):</strong> Nhịp rõ ràng, dễ lặp theo thành tiếng.</div>
+        <div class="speed-chip"><strong>⚡ Tốc độ 1.0x:</strong> Tốc độ giao tiếp thực tế khi đã quen tai.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <h2>Cài App Lên Điện Thoại &amp; Tải Offline 100% (3 Bước)</h2>
+      </div>
+      <p class="lead">Ứng dụng chạy nhẹ như một App điện thoại thật, mở tức thì từ màn hình chính và không chiếm bộ nhớ.</p>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <h3>📱 iPhone / iPad (Safari)</h3>
+          <ol>
+            <li>Mở link App bằng trình duyệt <strong>Safari</strong>.</li>
+            <li>Chạm biểu tượng <strong>Chia sẻ</strong> (ô vuông có mũi tên lên).</li>
+            <li>Chọn <strong>Thêm vào MH chính</strong> → bấm <strong>Thêm</strong>.</li>
+          </ol>
+        </div>
+        <div class="info-card">
+          <h3>📱 Android (Chrome)</h3>
+          <ol>
+            <li>Mở link App bằng trình duyệt <strong>Chrome</strong>.</li>
+            <li>Bấm nút <strong>Cài App</strong> ở góc trên App (hoặc dấu <code>⋮</code> góc phải).</li>
+            <li>Chọn <strong>Cài đặt ứng dụng</strong> → xác nhận.</li>
+          </ol>
+        </div>
+        <div class="info-card">
+          <h3>💻 Máy tính Windows</h3>
+          <ol>
+            <li>Mở thư mục dự án trên ổ <code>D:</code>.</li>
+            <li>Nháy đúp file <code>mo_app_tieng_trung.vbs</code>.</li>
+            <li>App mở cửa sổ riêng siêu nhẹ, không hiện màn hình đen CMD.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>💡 Mẹo vàng trước khi lên máy bay / qua cửa khẩu:</strong> Mở App lần đầu khi còn Wi-Fi → vào <strong>Tab 5 (Sổ Tay &amp; Offline)</strong> → bấm nút <strong>“Tải toàn bộ âm thanh về máy (Offline 100%)”</strong>. Chờ thanh tiến trình đạt 100% (~<code>5.6 MB</code>), sau đó chị nghe đủ <strong>290 file MP3 bản xứ</strong> ngay cả khi bật chế độ máy bay!
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <h2>Bản Đồ 5 Tab Chức Năng Trong Ứng Dụng</h2>
+      </div>
+
+      <div class="tab-map-card">
+        <h3>🗺️ Tab 1: Lộ Trình A→Z (92 câu / 9 học phần)</h3>
+        <p>Tìm nhanh theo tiếng Việt, chữ Hán, Jyutping hoặc Pinyin (vd: gõ <em>“báo giá”</em>, <em>“taxi”</em>, <em>“dimsum”</em>). Đặc biệt có nút <strong>📺 Đưa đối tác xem</strong> — phóng chữ Hán cực to toàn màn hình để đưa thẳng cho bác tài hoặc đối tác đọc. Bấm <strong>☆</strong> để lưu câu tủ, bấm <strong>○</strong> để đánh dấu đã thuộc.</p>
+      </div>
+      <div class="tab-map-card">
+        <h3>🎵 Tab 2: Phát Âm &amp; Bẫy Từ</h3>
+        <p>Chứa biểu đồ đường cao độ <strong>6 thanh điệu Quảng Đông</strong> (liên hệ trực tiếp thanh tiếng Việt), 4 thanh điệu Phổ thông, <strong>10 quy tắc vàng chuyển đổi nhanh</strong> (<code>唔↔不</code>, <code>冇↔没有</code>, <code>係↔是</code>...) và <strong>12 cặp bẫy từ vựng</strong> dễ nhầm nhất, kèm Phòng đọc thử chữ Hán bất kỳ.</p>
+      </div>
+      <div class="tab-map-card">
+        <h3>🎭 Tab 3: Hội Thoại (6 kịch bản thực chiến)</h3>
+        <p>Giọng <strong>Nữ (A)</strong> và <strong>Nam (B)</strong> tách biệt tự nhiên. Bấm <strong>▶ Phát cả đoạn</strong> để nghe liền mạch khi đi xe/nấu ăn; lượt 2 bấm <strong>🙈 Ẩn Tiếng Việt</strong> để luyện phản xạ nghe không phụ thuộc chữ.</p>
+      </div>
+      <div class="tab-map-card">
+        <h3>🃏 Tab 4: Flashcard &amp; Quiz</h3>
+        <p>Gồm <strong>Thẻ ghi nhớ 3D (SRS)</strong> có tùy chọn <em>Thử thách nghe trước</em> và 3 mức tự chấm (<em>Ôn lại ngay / Hơi nhớ / Đã thuộc</em>). Mục <strong>Trắc nghiệm 10 câu</strong> tự trộn câu tình huống kinh doanh và câu nghĩa để kiểm tra phản xạ.</p>
+      </div>
+      <div class="tab-map-card">
+        <h3>💼 Tab 5: Sổ Tay &amp; Offline</h3>
+        <p>Nơi gom gọn các câu chị đã gắn dấu <strong>⭐</strong> để mở ra dùng ngay trên bàn đàm phán. Đồng thời quản lý tải Offline 290 file MP3, chọn động cơ âm thanh và <strong>Xuất / Nhập file tiến độ (.json)</strong> khi đổi máy.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <h2>Lộ Trình Thực Chiến 30 Ngày (15 Phút/Ngày)</h2>
+      </div>
+      <p class="lead">Tích vào từng ô khi hoàn thành — trình duyệt sẽ <strong>tự động lưu tiến độ</strong> trên máy để chị theo dõi suốt 30 ngày.</p>
+
+      <div class="cl-header">
+        <div style="flex: 1 1 260px;">
+          <div id="checklistSummary" class="cl-progress-text">Đã hoàn thành: 0 / 16 mục (0%)</div>
+          <div class="progress-bar"><div id="checklistBar" class="progress-fill"></div></div>
+        </div>
+        <button id="btnResetChecklist" class="btn no-print" type="button">🔄 Đặt lại bảng tick</button>
+      </div>
+
+      <div class="week-box">
+        <h3 class="week-title">📅 Tuần 1 (Ngày 1–7): Nền Tảng Thanh Điệu &amp; Ấn Tượng Đầu</h3>
+        <label class="check-item"><input type="checkbox" data-check-id="w1_1" /><span>Nghe &amp; nhại lại đủ <strong>6 thanh điệu Quảng Đông</strong> trong Tab 2 (nhớ mẹo 3 thanh nhập <code>-p / -t / -k</code>).</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w1_2" /><span>Nắm <strong>10 quy tắc vàng chuyển đổi</strong> (<code>唔↔不</code>, <code>佢↔他</code>, <code>冇↔没有</code>, <code>係↔是</code>, <code>喺↔在</code>, <code>嘅↔的</code>).</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w1_3" /><span>Thuộc 10 câu <strong>M1 (Chào hỏi)</strong> &amp; 10 câu <strong>M2 (Danh thiếp, WeChat)</strong> — tách rõ <code>唔該</code> vs <code>多謝</code>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w1_4" /><span>Nghe trôi chảy <strong>Hội thoại 1</strong> (Gặp đối tác HK lần đầu) và thử ẩn tiếng Việt 1 lượt.</span></label>
+      </div>
+
+      <div class="week-box">
+        <h3 class="week-title">📅 Tuần 2 (Ngày 8–14): Số Đếm, Di Chuyển &amp; Văn Hóa Bàn Trà</h3>
+        <label class="check-item"><input type="checkbox" data-check-id="w2_1" /><span>Thuộc 10 câu <strong>M3 (Số đếm, Vạn = 10.000, HKD/RMB, múi giờ TQ nhanh hơn VN 1 tiếng)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w2_2" /><span>Thuộc 10 câu <strong>M4 (Taxi <code>前面有落</code>, MTR, cửa khẩu, khách sạn, Wi-Fi, Alipay)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w2_3" /><span>Thuộc 10 câu <strong>M5 (Uống trà Dimsum <code>飲茶</code>, chúc rượu <code>飲勝</code>, tính tiền <code>唔該埋單</code>)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w2_4" /><span>Luyện <strong>Hội thoại 2</strong> (Tiếp khách Quảng Châu) và gắn dấu ⭐ cho 5 câu đi lại hay dùng nhất.</span></label>
+      </div>
+
+      <div class="week-box">
+        <h3 class="week-title">📅 Tuần 3 (Ngày 15–21): Hỏi Hàng, Báo Giá &amp; Đàm Phán B2B</h3>
+        <label class="check-item"><input type="checkbox" data-check-id="w3_1" /><span>Thuộc 10 câu <strong>M6 (Hỏi hàng, hàng mẫu <code>樣辦</code>, MOQ, thăm nhà máy, in logo riêng)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w3_2" /><span>Thuộc 10 câu <strong>M7 (Báo giá FOB, <code>平少少啦，長做長有</code>, cọc 30% <code>落訂三成</code>, chốt đơn <code>成交</code>)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w3_3" /><span>Thực hành <strong>Hội thoại 3</strong> (Xem mẫu tại xưởng Thâm Quyến) &amp; <strong>Hội thoại 4</strong> (Thương lượng giá).</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w3_4" /><span>Làm 2 lượt Flashcard chế độ <strong>“Chỉ câu chưa thuộc”</strong> (Tab 4) và nghe thử lại các câu còn ngập ngừng.</span></label>
+      </div>
+
+      <div class="week-box">
+        <h3 class="week-title">📅 Tuần 4 (Ngày 22–30): Hậu Mãi, Khẩu Ngữ Bản Xứ &amp; Tổng Duyệt</h3>
+        <label class="check-item"><input type="checkbox" data-check-id="w4_1" /><span>Thuộc 10 câu <strong>M8 (Tiến độ giao hàng, kiểm video trước khi xuất, xử lý lỗi khéo léo, lời chúc)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w4_2" /><span>Thuộc trọn <strong>M9 (12 câu khẩu ngữ thần thánh HK: <code>冇問題</code>, <code>搞掂</code>, <code>辛苦晒</code>, <code>得閒飲茶</code>...)</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w4_3" /><span>Luyện <strong>Hội thoại 5</strong> (Hối tiến độ) &amp; <strong>Hội thoại 6</strong> (Bật công tắc chuyển nhanh sang Phổ thông).</span></label>
+        <label class="check-item"><input type="checkbox" data-check-id="w4_4" /><span>Đạt <strong>≥ 80%</strong> trong Trắc nghiệm 10 câu (Tab 4) &amp; hoàn thiện <strong>Sổ tay 20 câu tủ ⭐</strong> (Tab 5).</span></label>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <h2>Công Thức Học 15 Phút/Ngày Nhớ Lâu (Không Cần Học Thuộc Lòng Khô Khan)</h2>
+      </div>
+      <div class="grid-4">
+        <div class="step-box">
+          <span class="step-time">Phút 1 – 4</span>
+          <h3>👂 Nghe chậm 0.7x</h3>
+          <p>Mở 5 câu mới, bấm nghe 2–3 lần ở tốc độ <code>0.7x</code>. Chú ý điểm giọng lên/xuống và âm cuối.</p>
+        </div>
+        <div class="step-box gold-top">
+          <span class="step-time">Phút 5 – 8</span>
+          <h3>🗣️ Nói to 0.9x</h3>
+          <p>Bật chế độ <strong>Song Song</strong>, bấm <strong>🔁 Nghe cả hai</strong> rồi nhại lại to thành tiếng theo giọng mẫu.</p>
+        </div>
+        <div class="step-box cn-top">
+          <span class="step-time">Phút 9 – 12</span>
+          <h3>🎭 Nghe Hội thoại</h3>
+          <p>Mở 1 đoạn hội thoại ngắn. Nghe 1 lần nhìn nghĩa, lần 2 bấm <strong>🙈 Ẩn Tiếng Việt</strong> để tai tự dịch.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-time">Phút 13 – 15</span>
+          <h3>🃏 Chốt bằng SRS</h3>
+          <p>Lật 10 Flashcard 3D hoặc làm 1 lượt Quiz. Gắn <strong>⭐</strong> cho câu chắc chắn sẽ dùng tuần này.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-6" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">6</span>
+        <h2>Bảng Tra Nhanh “Cấp Cứu” 15 Câu Vàng &amp; 5 Quy Tắc Ứng Xử Đối Tác</h2>
+      </div>
+      <p class="lead">Chị có thể bấm nút <strong>🖨️ In / Lưu PDF</strong> ở đầu trang để in bảng này mang theo túi công tác (trên điện thoại kéo nhẹ bảng sang trái/phải để xem đủ cột).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">Tình huống / Nghĩa Tiếng Việt</th>
+              <th style="width: 35%;">粵 Quảng Đông (HK • Quảng Châu)</th>
+              <th style="width: 35%;">普 Phổ Thông (Đối chiếu)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Xin chào (trang trọng)</td><td><span class="han-hk">你好！</span><span class="rom">nei5 hou2!</span></td><td><span class="han-cn">你好！</span><span class="rom">nǐ hǎo!</span></td></tr>
+            <tr><td>2. Chào buổi sáng</td><td><span class="han-hk">早晨！</span><span class="rom">zou2 san4!</span></td><td><span class="han-cn">早上好！</span><span class="rom">zǎoshang hǎo!</span></td></tr>
+            <tr><td>3. Cảm ơn (nhờ dịch vụ, rót trà)</td><td><span class="han-hk">唔該晒！</span><span class="rom">m4 goi1 saai3!</span></td><td><span class="han-cn">麻烦你了！</span><span class="rom">máfan nǐ le!</span></td></tr>
+            <tr><td>4. Cảm ơn (nhận quà, lời khen lớn)</td><td><span class="han-hk">多謝晒！</span><span class="rom">do1 ze6 saai3!</span></td><td><span class="han-cn">非常感谢！</span><span class="rom">fēicháng gǎnxiè!</span></td></tr>
+            <tr><td>5. Xin nói chậm một chút</td><td><span class="han-hk">唔該講慢少少</span><span class="rom">m4 goi1 gong2 maan6 siu2 siu2</span></td><td><span class="han-cn">请说慢一点</span><span class="rom">qǐng shuō màn yìdiǎn</span></td></tr>
+            <tr><td>6. Kết bạn WeChat nhé?</td><td><span class="han-hk">我哋加個微信好唔好？</span><span class="rom">ngo5 dei6 gaa1 go3 mei4 seon3 hou2 m4 hou2?</span></td><td><span class="han-cn">我们加个微信好不好？</span><span class="rom">wǒmen jiā ge Wēixìn hǎo bu hǎo?</span></td></tr>
+            <tr><td>7. Cái này bao nhiêu tiền?</td><td><span class="han-hk">呢個幾多錢？</span><span class="rom">ni1 go3 gei2 do1 cin2?</span></td><td><span class="han-cn">这个多少钱？</span><span class="rom">zhège duōshao qián?</span></td></tr>
+            <tr><td>8. Cho tôi xuống phía trước (taxi)</td><td><span class="han-hk">唔該，前面有落！</span><span class="rom">m4 goi1, cin4 min6 jau5 lok6!</span></td><td><span class="han-cn">师傅，前面停一下！</span><span class="rom">shīfu, qiánmiàn tíng yíxià!</span></td></tr>
+            <tr><td>9. Cạn ly! Chúc hợp tác thành công</td><td><span class="han-hk">飲勝！</span><span class="rom">jam2 sing3!</span></td><td><span class="han-cn">干杯！</span><span class="rom">gānbēi!</span></td></tr>
+            <tr><td>10. Em ơi, làm ơn tính tiền!</td><td><span class="han-hk">唔該，埋單！</span><span class="rom">m4 goi1, maai4 daan1!</span></td><td><span class="han-cn">服务员，买单！</span><span class="rom">fúwùyuán, mǎidān!</span></td></tr>
+            <tr><td>11. Cho tôi xem hàng mẫu</td><td><span class="han-hk">俾我睇下樣辦</span><span class="rom">bei2 ngo5 tai2 haa6 joeng6 baan6</span></td><td><span class="han-cn">给我看一下样品</span><span class="rom">gěi wǒ kàn yíxià yàngpǐn</span></td></tr>
+            <tr><td>12. Số lượng đặt tối thiểu (MOQ)?</td><td><span class="han-hk">最少訂貨量係幾多？</span><span class="rom">zeoi3 siu2 deng6 fo3 loeng6 hai6 gei2 do1?</span></td><td><span class="han-cn">起订量是多少？</span><span class="rom">qǐdìngliàng shì duōshao?</span></td></tr>
+            <tr><td>13. Bớt chút nhé, làm ăn lâu dài mà!</td><td><span class="han-hk">平少少啦，長做長有！</span><span class="rom">peng4 siu2 siu2 laa1, coeng4 zou6 coeng4 jau5!</span></td><td><span class="han-cn">便宜一点吧，长期合作！</span><span class="rom">piányi yìdiǎn ba, chángqī hézuò!</span></td></tr>
+            <tr><td>14. Cọc 30%, trước xuất 70%</td><td><span class="han-hk">落訂三成，出貨前七成</span><span class="rom">lok6 deng6 saam1 sing4, ceot1 fo3 cin4 cat1 sing4</span></td><td><span class="han-cn">定金30%，出货前70%</span><span class="rom">dìngjīn 30%, chūhuò qián 70%</span></td></tr>
+            <tr><td>15. Không vấn đề! / Xong xuôi rồi!</td><td><span class="han-hk">冇問題！／ 搞掂！</span><span class="rom">mou5 man6 tai4! / gaau2 dim6!</span></td><td><span class="han-cn">没问题！／ 搞定了！</span><span class="rom">méi wèntí! / gǎodìng le!</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 18px 0 10px; color: var(--gold); font-size: 1.05rem;">🤝 5 Quy Tắc Vàng Ứng Xử Trên Bàn Trà &amp; Đàm Phán</h3>
+      <div class="rule-item">
+        <span class="rule-badge">1</span>
+        <p><strong>Tách rõ <code>唔該</code> và <code>多謝</code>:</strong> Nhờ phục vụ, rót trà, mở cửa, tính tiền luôn dùng <strong><code>唔該</code></strong>. Khi nhận quà, nhận tiệc mời hay lời khen lớn mới dùng <strong><code>多謝</code></strong>.</p>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">2</span>
+        <p><strong>Khấu chỉ lễ trên bàn trà:</strong> Khi đối tác rót trà vào chén của bạn, hãy khum nhẹ 2 đầu ngón tay (trỏ và giữa) <strong>gõ nhẹ 2–3 cái xuống mặt bàn</strong> thay cho lời cảm ơn cúi đầu.</p>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">3</span>
+        <p><strong>Mẹo gọi châm nước sôi không cần hô:</strong> Ở quán Dimsum Hồng Kông &amp; Quảng Châu, chỉ cần <strong>mở hé nắp ấm trà gác lên miệng ấm</strong> — nhân viên tự hiểu châm thêm nước nóng ngay!</p>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">4</span>
+        <p><strong>Hạ thấp mép ly khi cụng ly:</strong> Khi cụng ly chúc mừng (<code>飲勝</code>) với người lớn tuổi hơn hoặc lãnh đạo đối tác, chủ động đặt mép ly mình thấp hơn một chút để thể hiện sự tôn trọng.</p>
+      </div>
+      <div class="rule-item">
+        <span class="rule-badge">5</span>
+        <p><strong>Cẩn trọng 2 đơn vị hay nhầm tiền tỷ:</strong> <strong><code>萬</code> (vạn) = 10.000</strong> (<code>三萬</code> = 30.000 cái, không phải 3.000!). Và <strong><code>成</code> = 10%</strong> (<code>三成</code> = 30% đặt cọc, <code>七成</code> = 70%).</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec-7" class="guide-section">
+      <div class="sec-head">
+        <span class="sec-num">7</span>
+        <h2>Giải Đáp Nhanh (FAQ) Cho Người Mới 38–58 Tuổi</h2>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>1. Em có cần phải tập viết chữ Hán không?</summary>
+        <p><strong>Không cần!</strong> Với mục tiêu giao tiếp thương mại, chị chỉ cần nghe đúng, nói rõ và nhận mặt các chữ quan trọng (giá cả, <code>埋單</code>, <code>樣辦</code>, <code>微信</code>...). Khi cần đưa địa chỉ hoặc câu dài, chị cứ bấm nút <strong>📺 Đưa đối tác xem</strong> trên App.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>2. Học song song Quảng Đông và Phổ thông có bị loạn không?</summary>
+        <p><strong>Mẹo học chống loạn:</strong> Trong 2 tuần đầu, chị hãy gạt công tắc về riêng <strong>粵 Quảng Đông</strong> để tai khắc sâu nhịp nói HK/Quảng Châu. Từ tuần 3 trở đi mới bật <strong>⇄ Song Song</strong> để mở rộng nhanh vốn Phổ thông bằng quy tắc ánh xạ (<code>唔↔不</code>, <code>冇↔没有</code>).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>3. Đang nói chuyện với đối tác Thượng Hải hoặc Bắc Kinh thì dùng sao?</summary>
+        <p>Chị mở App → chạm công tắc <strong>普 Phổ Thông</strong> ở thanh trên cùng → toàn bộ 92 câu học, 6 kịch bản hội thoại và thẻ Flashcard sẽ chuyển ngay sang Giản thể + Pinyin + giọng Bắc Kinh chuẩn để chị tra cứu tức thì.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>4. Lên máy bay hoặc qua cửa khẩu mất mạng Internet có nghe âm thanh được không?</summary>
+        <p><strong>Được 100%!</strong> Miễn là trước chuyến đi chị đã mở App bằng Chrome/Safari, vào <strong>Tab 5 (Sổ Tay &amp; Offline)</strong> và bấm <strong>“Tải toàn bộ âm thanh về máy”</strong> đến khi báo hoàn tất <code>290/290 MP3</code>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>5. Đổi điện thoại hoặc mở trên máy tính khác có chuyển được tiến độ đã học không?</summary>
+        <p><strong>Rất dễ!</strong> Vào <strong>Tab 5 → Sao lưu &amp; Khôi phục</strong> → bấm <strong>📤 Xuất file tiến độ (.json)</strong>, gửi file đó qua Zalo/Cloud sang máy mới → bấm <strong>📥 Nhập file tiến độ (.json)</strong> là toàn bộ câu Đã thuộc và Sổ tay ⭐ sẽ quay lại nguyên vẹn.</p>
+      </details>
+    </section>
+
+    <footer class="footer-box">
+      <div><strong>Cẩm Nang Học Tập • Tiếng Trung Quảng Đông A–Z (Đối Chiếu Phổ Thông)</strong></div>
+      <div style="margin-top: 4px;">Hoạt động độc lập 1 file HTML • Tối ưu chữ lớn dễ đọc cho lứa tuổi 38–58 • In / Lưu PDF đẹp mắt</div>
+      <div class="footer-actions no-print">
+        <a id="btnOpenAppBottom" class="btn btn-primary" href="./index.html">🚀 Quay lại App Học Ngay</a>
+        <button id="btnPrintBottom" class="btn btn-gold" type="button">🖨️ In / Lưu PDF Mang Theo</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var LIVE_APP_URL = "https://dothibichngan1403-netizen.github.io/tieng-trung-quang-dong-az/";
+      var PREF_KEY = "qd_guide_prefs_v1";
+      var CHECK_KEY = "qd_guide_checklist_v1";
+
+      // Smart link: if opened locally via file://, point Open App buttons to live GitHub Pages URL
+      var appHref = (location.protocol === "file:") ? LIVE_APP_URL : "./index.html";
+      var openTop = document.getElementById("btnOpenAppTop");
+      var openBot = document.getElementById("btnOpenAppBottom");
+      if (openTop) openTop.href = appHref;
+      if (openBot) openBot.href = appHref;
+
+      // Display preferences (font scale & theme)
+      var prefs = { scale: 1.0, dark: false };
+      try {
+        var raw = localStorage.getItem(PREF_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (typeof parsed.scale === "number") prefs.scale = parsed.scale;
+          prefs.dark = Boolean(parsed.dark);
+        }
+      } catch (_) {}
+
+      function applyPrefs() {
+        document.documentElement.style.setProperty("--font-scale", String(prefs.scale));
+        document.body.classList.toggle("theme-dark", prefs.dark);
+        var tBtn = document.getElementById("btnTheme");
+        if (tBtn) tBtn.textContent = prefs.dark ? "☀️" : "🌙";
+      }
+
+      function savePrefs() {
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+      }
+
+      document.getElementById("btnFontDec").addEventListener("click", function () {
+        prefs.scale = Math.max(0.88, Number((prefs.scale - 0.08).toFixed(2)));
+        applyPrefs(); savePrefs();
+      });
+      document.getElementById("btnFontReset").addEventListener("click", function () {
+        prefs.scale = 1.0;
+        applyPrefs(); savePrefs();
+      });
+      document.getElementById("btnFontInc").addEventListener("click", function () {
+        prefs.scale = Math.min(1.24, Number((prefs.scale + 0.08).toFixed(2)));
+        applyPrefs(); savePrefs();
+      });
+      document.getElementById("btnTheme").addEventListener("click", function () {
+        prefs.dark = !prefs.dark;
+        applyPrefs(); savePrefs();
+      });
+      document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+      document.getElementById("btnPrintBottom").addEventListener("click", function () { window.print(); });
+      applyPrefs();
+
+      // Interactive 30-day Checklist with localStorage persistence
+      var checkMap = {};
+      try {
+        var cRaw = localStorage.getItem(CHECK_KEY);
+        if (cRaw) checkMap = JSON.parse(cRaw) || {};
+      } catch (_) {}
+
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-check-id]'));
+
+      function updateChecklistUI() {
+        var doneCount = 0;
+        boxes.forEach(function (cb) {
+          var id = cb.getAttribute("data-check-id");
+          var checked = Boolean(checkMap[id]);
+          cb.checked = checked;
+          if (cb.parentElement) cb.parentElement.classList.toggle("done", checked);
+          if (checked) doneCount += 1;
+        });
+        var total = boxes.length || 1;
+        var pct = Math.round((doneCount / total) * 100);
+        document.getElementById("checklistSummary").textContent = "Đã hoàn thành: " + doneCount + " / " + total + " mục (" + pct + "%)";
+        document.getElementById("checklistBar").style.width = pct + "%";
+      }
+
+      function saveChecks() {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(checkMap)); } catch (_) {}
+      }
+
+      boxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          var id = cb.getAttribute("data-check-id");
+          if (cb.checked) checkMap[id] = true;
+          else delete checkMap[id];
+          saveChecks();
+          updateChecklistUI();
+        });
+      });
+
+      document.getElementById("btnResetChecklist").addEventListener("click", function () {
+        checkMap = {};
+        saveChecks();
+        updateChecklistUI();
+      });
+
+      updateChecklistUI();
+    })();
+  </script>
+</body>
+</html>
