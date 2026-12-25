@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tiếng Trung Quảng Đông A–Z • Đối Chiếu Phổ Thông</title>
+  <meta name="description" content="Ứng dụng PWA học tiếng Trung Quảng Đông giao tiếp thực chiến đối tác Hồng Kông, Quảng Châu, Thâm Quyến — tích hợp công tắc đối chiếu nhanh Tiếng Phổ thông." />
+  <meta name="theme-color" content="#0F5C52" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Quảng Đông A–Z" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/x-icon" href="./icons/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Brand Header -->
+    <header class="top-header">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="Logo Quảng Đông A-Z" class="brand-icon" width="48" height="48" />
+        <div class="brand-text">
+          <h1 class="brand-title">Quảng Đông A–Z</h1>
+          <p class="brand-sub">HK • Quảng Châu • Thâm Quyến ↔ Phổ thông</p>
+        </div>
+      </div>
+      <div class="header-actions" aria-label="Tùy chỉnh hiển thị">
+        <button id="btnInstallHeader" class="chip-btn install-btn" type="button" hidden>📲 Cài App</button>
+        <div class="font-controls" role="group" aria-label="Cỡ chữ">
+          <button id="btnFontDec" class="icon-btn" type="button" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A-</button>
+          <button id="btnFontReset" class="icon-btn" type="button" title="Cỡ chữ mặc định" aria-label="Cỡ chữ mặc định">A</button>
+          <button id="btnFontInc" class="icon-btn" type="button" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+        <button id="btnThemeToggle" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">🌙</button>
+      </div>
+    </header>
+
+    <!-- Sticky Quick Compare & Speed Bar -->
+    <section class="sticky-controls" aria-label="Công tắc đối chiếu nhanh và tốc độ nghe">
+      <div class="mode-switch" role="tablist" aria-label="Chế độ ngôn ngữ">
+        <button class="mode-btn" data-mode="hk" type="button" role="tab" aria-selected="false">
+          <span class="flag-tag hk-tag">粵</span>
+          <span class="mode-label">Quảng Đông</span>
+        </button>
+        <button class="mode-btn active" data-mode="both" type="button" role="tab" aria-selected="true">
+          <span class="flag-tag both-tag">⇄</span>
+          <span class="mode-label">Song Song</span>
+        </button>
+        <button class="mode-btn" data-mode="cn" type="button" role="tab" aria-selected="false">
+          <span class="flag-tag cn-tag">普</span>
+          <span class="mode-label">Phổ Thông</span>
+        </button>
+      </div>
+      <div class="speed-bar" aria-label="Tốc độ đọc">
+        <span class="speed-caption">Tốc độ:</span>
+        <button class="speed-btn" data-speed="0.7" type="button">0.7x</button>
+        <button class="speed-btn active" data-speed="0.9" type="button">0.9x</button>
+        <button class="speed-btn" data-speed="1.0" type="button">1.0x</button>
+        <button id="btnStopAudio" class="stop-audio-btn" type="button" hidden>⏹ Dừng</button>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-tab active" data-tab="roadmap" type="button">
+        <span class="nav-ico" aria-hidden="true">🗺️</span>
+        <span class="nav-lbl">Lộ Trình A→Z</span>
+      </button>
+      <button class="nav-tab" data-tab="tones" type="button">
+        <span class="nav-ico" aria-hidden="true">🎵</span>
+        <span class="nav-lbl">Phát Âm &amp; Bẫy Từ</span>
+      </button>
+      <button class="nav-tab" data-tab="dialogues" type="button">
+        <span class="nav-ico" aria-hidden="true">🎭</span>
+        <span class="nav-lbl">Hội Thoại</span>
+      </button>
+      <button class="nav-tab" data-tab="practice" type="button">
+        <span class="nav-ico" aria-hidden="true">🃏</span>
+        <span class="nav-lbl">Flashcard &amp; Quiz</span>
+      </button>
+      <button class="nav-tab" data-tab="notebook" type="button">
+        <span class="nav-ico" aria-hidden="true">💼</span>
+        <span class="nav-lbl">Sổ Tay &amp; Offline</span>
+      </button>
+    </nav>
+
+    <!-- Main Dynamic Content -->
+    <main class="main-content">
+      <!-- TAB 1: LỘ TRÌNH A->Z -->
+      <section id="tab-roadmap" class="tab-panel active" aria-labelledby="roadmap-heading">
+        <div class="hero-card">
+          <div class="hero-text">
+            <h2 id="roadmap-heading">Lộ Trình Giao Tiếp Thực Chiến A&nbsp;→&nbsp;Z</h2>
+            <p>Ưu tiên <strong>Quảng Đông (HK • Quảng Châu • Thâm Quyến)</strong>, bật công tắc <strong>Song Song / Phổ Thông</strong> phía trên để đối chiếu tức thì cho đối tác các tỉnh khác.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span id="statMastered" class="stat-num">0/92</span>
+              <span class="stat-label">Đã thuộc</span>
+            </div>
+            <div class="stat-box">
+              <span id="statSaved" class="stat-num">0</span>
+              <span class="stat-label">Đã lưu ⭐</span>
+            </div>
+            <div class="stat-box">
+              <span id="statStreak" class="stat-num">1</span>
+              <span class="stat-label">Ngày học</span>
+            </div>
+          </div>
+          <div class="progress-wrap" aria-label="Tiến độ hoàn thành">
+            <div id="overallProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-ico" aria-hidden="true">🔎</span>
+            <input id="searchInput" type="search" placeholder="Tìm tiếng Việt, chữ Hán, Jyutping, Pinyin (vd: báo giá, dimsum, taxi)..." aria-label="Tìm kiếm câu học" />
+            <button id="btnClearSearch" class="clear-search" type="button" hidden aria-label="Xóa tìm kiếm">✕</button>
+          </div>
+          <label class="toggle-chip">
+            <input id="chkShowVnPhonetic" type="checkbox" checked />
+            <span>Hiện mẹo đọc tiếng Việt</span>
+          </label>
+          <label class="toggle-chip">
+            <input id="chkOnlyUnmastered" type="checkbox" />
+            <span>Chưa thuộc</span>
+          </label>
+        </div>
+
+        <div id="moduleFilterRow" class="filter-pills" role="group" aria-label="Lọc theo học phần"></div>
+        <div id="roadmapMeta" class="result-meta"></div>
+        <div id="phraseList" class="phrase-list"></div>
+      </section>
+
+      <!-- TAB 2: PHÁT ÂM & BẪY TỪ -->
+      <section id="tab-tones" class="tab-panel" aria-labelledby="tones-heading">
+        <div class="section-intro">
+          <h2 id="tones-heading">Phát Âm 6 Thanh Điệu, Quy Tắc Vàng &amp; Bẫy Từ</h2>
+          <p>Người Việt học tiếng Quảng Đông có lợi thế cực lớn vì cấu trúc âm cuối <strong>-p / -t / -k / -m / -n / -ng</strong> gần giống tiếng Việt. Hãy nghe kỹ từng thanh để nói chuẩn ngay từ đầu!</p>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title hk-text">1. Biểu Đồ 6 Thanh Điệu Quảng Đông (Chuẩn HK / LSHK)</h3>
+          <div id="hkTonesGrid" class="tones-grid"></div>
+          <div id="enteringToneNote" class="info-callout"></div>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title cn-text">2. Đối Chiếu 4 Thanh Điệu Tiếng Phổ Thông</h3>
+          <div id="cnTonesGrid" class="tones-grid tones-grid-4"></div>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title">3. 10 Quy Tắc Vàng Chuyển Đổi Nhanh Quảng Đông ↔ Phổ Thông</h3>
+          <div id="rulesGrid" class="rules-grid"></div>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title">4. 12 Cặp Từ "Bẫy" Dễ Nhầm Nhất Khi Giao Tiếp Đối Tác</h3>
+          <div id="trapsGrid" class="traps-grid"></div>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title">5. Phòng Đọc Thử Tự Do (Web Speech API)</h3>
+          <p class="muted-text">Gõ hoặc dán bất kỳ câu chữ Hán nào để nghe thử ngay giọng Quảng Đông hoặc Phổ Thông từ thiết bị của bạn.</p>
+          <div class="sandbox-box">
+            <textarea id="sandboxText" rows="2" placeholder="Ví dụ: 唔該，呢個樣辦幾多錢？" aria-label="Văn bản chữ Hán cần đọc thử">唔該，呢個樣辦幾多錢？</textarea>
+            <div class="sandbox-actions">
+              <button id="btnSandboxHk" class="audio-btn hk-btn" type="button">🔊 Đọc Quảng Đông (zh-HK)</button>
+              <button id="btnSandboxCn" class="audio-btn cn-btn" type="button">🔊 Đọc Phổ Thông (zh-CN)</button>
+            </div>
+            <div id="sandboxStatus" class="muted-text small-note"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HỘI THOẠI -->
+      <section id="tab-dialogues" class="tab-panel" aria-labelledby="dialogues-heading">
+        <div class="section-intro">
+          <h2 id="dialogues-heading">6 Kịch Bản Hội Thoại Thực Chiến</h2>
+          <p>Phân biệt giọng <strong>Nữ (A)</strong> và <strong>Nam (B)</strong> tự nhiên. Dùng công tắc <strong>Quảng Đông / Song Song / Phổ Thông</strong> phía trên để luyện linh hoạt cho từng đối tác.</p>
+        </div>
+
+        <div id="dialogueSelector" class="dialogue-selector"></div>
+        <div id="dialogueStage" class="dialogue-stage"></div>
+      </section>
+
+      <!-- TAB 4: FLASHCARD & QUIZ -->
+      <section id="tab-practice" class="tab-panel" aria-labelledby="practice-heading">
+        <div class="section-intro">
+          <h2 id="practice-heading">Luyện Phản Xạ: Flashcard 3D &amp; Trắc Nghiệm</h2>
+          <p>Luyện 5–10 phút mỗi ngày để ghi nhớ sâu âm thanh và cách chuyển đổi nhanh Quảng Đông ↔ Phổ thông.</p>
+        </div>
+
+        <div class="subtab-bar" role="tablist">
+          <button id="btnSubFlashcard" class="subtab-btn active" type="button">🃏 Thẻ Ghi Nhớ 3D (SRS)</button>
+          <button id="btnSubQuiz" class="subtab-btn" type="button">📝 Trắc Nghiệm 10 Câu</button>
+        </div>
+
+        <div id="practiceFlashcardView" class="practice-view active">
+          <div class="fc-controls">
+            <select id="fcFilter" aria-label="Chọn bộ thẻ">
+              <option value="all">Tất cả 92 câu</option>
+              <option value="unmastered">Chỉ câu chưa thuộc</option>
+              <option value="saved">Chỉ câu đã lưu ⭐</option>
+            </select>
+            <label class="toggle-chip">
+              <input id="chkFcAudioFirst" type="checkbox" />
+              <span>Thử thách nghe trước</span>
+            </label>
+            <button id="btnFcShuffle" class="chip-btn" type="button">🔀 Trộn thẻ</button>
+          </div>
+          <div id="fcCounter" class="result-meta"></div>
+          <div id="flashcardContainer" class="fc-container"></div>
+        </div>
+
+        <div id="practiceQuizView" class="practice-view" hidden>
+          <div class="quiz-controls">
+            <select id="quizType" aria-label="Chọn dạng câu hỏi">
+              <option value="mixed">Hỗn hợp (Tình huống + Nghĩa + Quảng↔Phổ)</option>
+              <option value="situation">Tình huống văn hóa &amp; kinh doanh (15 câu)</option>
+              <option value="meaning">Nhìn chữ Hán / Nghe chọn nghĩa Việt</option>
+            </select>
+            <button id="btnStartQuiz" class="primary-btn" type="button">🔄 Bắt đầu lượt mới (10 câu)</button>
+          </div>
+          <div id="quizContainer" class="quiz-container"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SỔ TAY & OFFLINE -->
+      <section id="tab-notebook" class="tab-panel" aria-labelledby="notebook-heading">
+        <div class="section-intro">
+          <h2 id="notebook-heading">Sổ Tay Bỏ Túi &amp; Trung Tâm PWA Offline</h2>
+          <p>Lưu sẵn các câu hay dùng trên bàn đàm phán và tải toàn bộ âm thanh về máy để mở ngay khi đi máy bay, cửa khẩu hoặc hội chợ.</p>
+        </div>
+
+        <div class="card-block">
+          <div class="block-header-row">
+            <h3 class="block-title">⭐ Sổ Tay Câu Đã Lưu (<span id="savedCountTitle">0</span>)</h3>
+            <button id="btnClearSaved" class="chip-btn" type="button">Xóa hết dấu ⭐</button>
+          </div>
+          <div id="savedList" class="phrase-list"></div>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title">📲 Cài Đặt App &amp; Động Cơ Âm Thanh Offline</h3>
+          <div class="status-grid">
+            <div class="status-item">
+              <span class="status-lbl">Trạng thái PWA / Offline</span>
+              <strong id="swStatusText" class="status-val">Đang kiểm tra...</strong>
+            </div>
+            <div class="status-item">
+              <span class="status-lbl">Giọng Web Speech thiết bị</span>
+              <strong id="speechStatusText" class="status-val">Đang kiểm tra...</strong>
+            </div>
+            <div class="status-item">
+              <span class="status-lbl">Kho MP3 bản xứ (Offline)</span>
+              <strong id="audioManifestStatus" class="status-val">Đang kiểm tra...</strong>
+            </div>
+          </div>
+
+          <div class="engine-select-row">
+            <label for="audioEngineSelect"><strong>Ưu tiên phát âm thanh:</strong></label>
+            <select id="audioEngineSelect">
+              <option value="mp3">MP3 Bản xứ (edge-tts) — Khuyên dùng, tự dự phòng Web Speech</option>
+              <option value="speech">Giọng thiết bị (Web Speech API) — Tiết kiệm băng thông</option>
+            </select>
+          </div>
+
+          <div class="offline-actions">
+            <button id="btnInstallMain" class="primary-btn" type="button" hidden>📲 Cài thành App độc lập trên thiết bị</button>
+            <button id="btnDownloadOfflineAudio" class="primary-btn hk-solid-btn" type="button">📥 Tải toàn bộ âm thanh về máy (Offline 100%)</button>
+          </div>
+          <div id="offlineDownloadWrap" class="download-wrap" hidden>
+            <div class="progress-wrap"><div id="offlineProgressBar" class="progress-fill" style="width: 0%;"></div></div>
+            <p id="offlineProgressText" class="small-note muted-text"></p>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title">💾 Sao Lưu &amp; Khôi Phục Tiến Độ Học</h3>
+          <div class="offline-actions">
+            <button id="btnExportProgress" class="chip-btn" type="button">📤 Xuất file tiến độ (.json)</button>
+            <label class="chip-btn file-label">
+              📥 Nhập file tiến độ (.json)
+              <input id="inputImportProgress" type="file" accept=".json,application/json" hidden />
+            </label>
+            <button id="btnResetProgress" class="chip-btn danger-chip" type="button">🗑️ Đặt lại tiến độ</button>
+          </div>
+          <p id="backupStatus" class="small-note muted-text"></p>
+        </div>
+
+        <div class="card-block">
+          <h3 class="block-title">📖 Hướng Dẫn Cài Lên Điện Thoại &amp; GitHub Pages</h3>
+          <div class="guide-grid">
+            <div class="guide-box">
+              <h4>iPhone / iPad (Safari)</h4>
+              <p>Mở link ứng dụng bằng Safari → bấm nút <strong>Chia sẻ</strong> → chọn <strong>Thêm vào MH chính</strong> → bấm <strong>Thêm</strong>.</p>
+            </div>
+            <div class="guide-box">
+              <h4>Android (Chrome)</h4>
+              <p>Mở link ứng dụng bằng Chrome → bấm nút <strong>Cài thành App độc lập</strong> phía trên (hoặc dấu <code>⋮</code> → <strong>Cài đặt ứng dụng</strong>).</p>
+            </div>
+            <div class="guide-box">
+              <h4>Máy tính Windows</h4>
+              <p>Nháy đúp file <code>mo_app_tieng_trung.vbs</code> trong thư mục dự án để mở ứng dụng cực nhanh không hiện cửa sổ đen.</p>
+            </div>
+            <div class="guide-box">
+              <h4>Xuất bản GitHub Pages</h4>
+              <p>Đẩy toàn bộ thư mục dự án lên GitHub nhánh <code>main</code>, bật <strong>Settings → Pages → Deploy from branch</strong>. Ứng dụng đã sẵn sàng <code>.nojekyll</code> và đường dẫn tương đối!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Quảng Đông A–Z • Đối Chiếu Phổ Thông (PWA Offline-First) — Thuần HTML/CSS/JS siêu nhẹ, tối ưu RAM 8 GB</p>
+    </footer>
+  </div>
+
+  <!-- Full-screen "Show Partner" Modal -->
+  <div id="partnerModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="partnerModalVi">
+    <div class="modal-card">
+      <button id="btnClosePartnerModal" class="modal-close" type="button" aria-label="Đóng cửa sổ">✕</button>
+      <p class="modal-badge">📺 Đưa đối tác / tài xế xem</p>
+      <div id="partnerModalBody" class="partner-modal-body"></div>
+      <div class="partner-modal-actions">
+        <button id="btnModalPlayHk" class="audio-btn hk-btn big-btn" type="button">🔊 Quảng Đông</button>
+        <button id="btnModalPlayCn" class="audio-btn cn-btn big-btn" type="button">🔊 Phổ Thông</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data/curriculum.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
